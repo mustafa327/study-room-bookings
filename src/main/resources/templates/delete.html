@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Delete booking')}"></head>
+<body>
+<header th:replace="~{layout :: header(true)}"></header>
+<main class="wrap narrow">
+    <a class="back-link" th:href="@{/}">← Room schedule</a>
+    <div class="page-heading"><h1>Delete booking?</h1></div>
+    <form class="panel form-panel" method="post" th:action="@{/bookings/{id}/delete(id=${booking.id})}">
+        <h2 th:text="${booking.groupName}"></h2>
+        <p class="muted" th:text="|${booking.roomName}, ${#temporals.format(booking.date, 'EEE, d MMM yyyy')}|"></p>
+        <p class="muted" th:text="|${#temporals.format(booking.startTime, 'HH:mm')}–${#temporals.format(booking.endTime, 'HH:mm')}|"></p>
+        <div class="form-actions">
+            <button class="button danger" type="submit">Delete booking</button>
+            <a class="button secondary" th:href="@{/}">Keep booking</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

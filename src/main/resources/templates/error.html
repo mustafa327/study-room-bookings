@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Request failed')}"></head>
+<body>
+<header th:replace="~{layout :: header(false)}"></header>
+<main class="wrap narrow">
+    <h1>Request failed</h1>
+    <p class="muted">Return to the schedule and try again.</p>
+    <a class="button primary" th:href="@{/}">Room schedule</a>
+</main>
+</body>
+</html>

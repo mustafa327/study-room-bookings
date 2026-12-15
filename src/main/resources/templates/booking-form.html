@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Booking')}"></head>
+<body>
+<header th:replace="~{layout :: header(true)}"></header>
+<main class="wrap narrow">
+    <a class="back-link" th:href="@{/}">← Room schedule</a>
+    <div class="page-heading">
+        <div>
+            <h1 th:text="${bookingId == null ? 'New booking' : 'Edit booking'}"></h1>
+            <p class="muted">Room bookings are available daily from 08:00 to 20:00.</p>
+        </div>
+    </div>
+    <form class="panel form-panel" method="post" th:object="${bookingForm}"
+          th:action="${bookingId == null} ? @{/bookings} : @{/bookings/{id}(id=${bookingId})}">
+        <div class="error-summary" role="alert" th:if="${#fields.hasAnyErrors()}">
+            <strong>Check the booking details</strong>
+            <p th:each="error : ${#fields.globalErrors()}" th:text="${error}"></p>
+        </div>
+
+        <div class="field">
+            <label for="roomId">Study room</label>
+            <select th:field="*{roomId}" th:errorclass="invalid" required aria-describedby="room-error">
+                <option value="">Select a room</option>
+                <option th:each="room : ${rooms}" th:value="${room.id}"
+                        th:text="|${room.name} (${room.capacity} seats)|"></option>
+            </select>
+            <span class="field-error" id="room-error" th:errors="*{roomId}"></span>
+        </div>
+        <div class="field-pair group-fields">
+            <div class="field">
+                <label for="groupName">Group name</label>
+                <input th:field="*{groupName}" th:errorclass="invalid" required maxlength="80"
+                       aria-describedby="group-error">
+                <span class="field-error" id="group-error" th:errors="*{groupName}"></span>
+            </div>
+            <div class="field">
+                <label for="attendeeCount">Group size</label>
+                <input type="number" th:field="*{attendeeCount}" th:errorclass="invalid"
+                       min="1" required aria-describedby="size-error">
+                <span class="field-error" id="size-error" th:errors="*{attendeeCount}"></span>
+            </div>
+        </div>
+        <div class="field">
+            <label for="date">Date</label>
+            <input type="date" th:field="*{date}" th:errorclass="invalid" th:min="${today}" required
+                   aria-describedby="date-error">
+            <span class="field-error" id="date-error" th:errors="*{date}"></span>
+        </div>
+        <div class="field-pair">
+            <div class="field">
+                <label for="startTime">Start time</label>
+                <input type="time" th:field="*{startTime}" th:errorclass="invalid" min="08:00"
+                       max="20:00" required aria-describedby="start-error">
+                <span class="field-error" id="start-error" th:errors="*{startTime}"></span>
+            </div>
+            <div class="field">
+                <label for="endTime">End time</label>
+                <input type="time" th:field="*{endTime}" th:errorclass="invalid" min="08:00"
+                       max="20:00" required aria-describedby="end-error">
+                <span class="field-error" id="end-error" th:errors="*{endTime}"></span>
+            </div>
+        </div>
+        <div class="form-actions">
+            <button class="button primary" type="submit" th:text="${bookingId == null ? 'Create booking' : 'Save changes'}"></button>
+            <a class="button secondary" th:href="@{/}">Cancel</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="|${title} — Study Room Bookings|">Study Room Bookings</title>
+    <link rel="stylesheet" th:href="@{/css/site.css}">
+</head>
+<body>
+<header class="site-header" th:fragment="header(signedIn)">
+    <div class="wrap header-inner">
+        <a class="brand" th:href="@{/}">Study Room Bookings</a>
+        <form th:if="${signedIn}" th:action="@{/logout}" method="post">
+            <button type="submit" class="sign-out">Sign out</button>
+        </form>
+    </div>
+</header>
+</body>
+</html>

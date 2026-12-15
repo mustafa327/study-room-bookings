@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Schedule')}"></head>
+<body>
+<header th:replace="~{layout :: header(true)}"></header>
+<main class="wrap">
+    <div class="page-heading">
+        <div>
+            <h1>Room schedule</h1>
+            <p class="muted">Make and manage reservations for the library’s study rooms.</p>
+        </div>
+        <a class="button primary" th:href="@{/bookings/new}">New booking</a>
+    </div>
+    <p class="notice" role="status" th:if="${notice}" th:text="${notice}"></p>
+    <div class="schedule-layout">
+        <section class="panel schedule" aria-labelledby="bookings-heading">
+            <div class="panel-heading">
+                <h2 id="bookings-heading">Bookings</h2>
+                <nav aria-label="Booking dates" class="tabs">
+                    <a th:href="@{/}" th:attr="aria-current=${!past ? 'page' : null}">Today &amp; upcoming</a>
+                    <a th:href="@{/(past=true)}" th:attr="aria-current=${past ? 'page' : null}">Past</a>
+                </nav>
+            </div>
+            <div class="empty" th:if="${bookings.empty}">
+                <h3 th:text="${past ? 'No past bookings' : 'No upcoming bookings'}"></h3>
+                <p class="muted" th:if="${!past}">Select a room and time to make a reservation.</p>
+                <a class="text-action" th:if="${!past}" th:href="@{/bookings/new}">Make a booking</a>
+            </div>
+            <div class="table-wrap" th:unless="${bookings.empty}">
+                <table>
+                    <caption class="sr-only" th:text="${past ? 'Past bookings' : 'Today and upcoming bookings'}"></caption>
+                    <thead>
+                    <tr><th scope="col">Date and time</th><th scope="col">Room</th>
+                        <th scope="col">Group</th><th scope="col">Actions</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="booking : ${bookings}">
+                        <td data-label="Date and time">
+                            <strong th:text="${#temporals.format(booking.date, 'EEE, d MMM yyyy')}"></strong>
+                            <span class="subline" th:text="|${#temporals.format(booking.startTime, 'HH:mm')}–${#temporals.format(booking.endTime, 'HH:mm')}|"></span>
+                        </td>
+                        <td data-label="Room" th:text="${booking.roomName}"></td>
+                        <td data-label="Group">
+                            <strong th:text="${booking.groupName}"></strong>
+                            <span class="subline" th:text="|${booking.attendeeCount} ${booking.attendeeCount == 1 ? 'person' : 'people'}|"></span>
+                        </td>
+                        <td data-label="Actions" class="row-actions">
+                            <span>
+                                <a th:unless="${past}" th:href="@{/bookings/{id}/edit(id=${booking.id})}" th:attr="aria-label=|Edit booking for ${booking.groupName}|">Edit</a>
+                                <a class="danger-link" th:href="@{/bookings/{id}/delete(id=${booking.id})}" th:attr="aria-label=|Delete booking for ${booking.groupName}|">Delete</a>
+                            </span>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <aside class="panel rooms" aria-labelledby="rooms-heading">
+            <div class="panel-heading">
+                <h2 id="rooms-heading">Study rooms</h2>
+                <p class="muted">Daily 08:00–20:00</p>
+            </div>
+            <ul>
+                <li th:each="room : ${rooms}">
+                    <div class="room-line">
+                        <a th:href="@{/bookings/new(room=${room.id})}" th:text="${room.name}" th:attr="aria-label=|Book ${room.name}|"></a>
+                        <span class="capacity" th:text="|${room.capacity} seats|"></span>
+                    </div>
+                    <span class="subline" th:text="${room.location}"></span>
+                </li>
+            </ul>
+        </aside>
+    </div>
+</main>
+</body>
+</html>
